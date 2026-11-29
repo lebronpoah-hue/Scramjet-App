@@ -14,7 +14,7 @@
         await r.unregister();
       }
     }
-    await navigator.serviceWorker.register(base + "sw31.js", { scope: base });
+    await navigator.serviceWorker.register(base + "sw32.js", { scope: base });
     await navigator.serviceWorker.ready;
     location.replace(base + "app/");
   } catch (e) {

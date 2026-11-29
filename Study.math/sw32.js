@@ -1,4 +1,4 @@
-// Service worker for jsDelivr hosting. Lives next to study31.svg; its scope is this folder.
+// Service worker for jsDelivr hosting. Lives next to study32.svg; its scope is this folder.
 const BASE = new URL("./", self.location.href).href;
 
 // ONE source for Scramjet: the local copy in scram/ (Scramjet 1.1.0).
@@ -39,7 +39,7 @@ function errorPage(title, detail, url, status = 502) {
     `<h2 style="color:#00e5ff">${esc(title)}</h2>` +
     `<p>${esc(detail)}</p>` +
     (url ? `<p style="opacity:.6;word-break:break-all">${esc(url)}</p>` : "") +
-    `<p style="opacity:.6">Try reloading. If it keeps happening, open the console for "[sw31]" messages.</p></body>`;
+    `<p style="opacity:.6">Try reloading. If it keeps happening, open the console for "[sw32]" messages.</p></body>`;
   return new Response(body, { status, headers: { "content-type": "text/html; charset=utf-8" } });
 }
 
@@ -50,11 +50,11 @@ async function handle(event) {
   // Serve the hub page as real HTML (jsDelivr would send it as text/plain)
   if (req.mode === "navigate" && (u.pathname === APP_PATH || u.pathname === APP_PATH.slice(0, -1))) {
     try {
-      const r = await fetch(BASE + "app32.html");
+      const r = await fetch(BASE + "app31.html");
       if (!r.ok) throw new Error("HTTP " + r.status + " loading app31.html");
       return new Response(await r.text(), { headers: { "content-type": "text/html; charset=utf-8" } });
     } catch (err) {
-      console.error("[sw31] hub page failed:", err);
+      console.error("[sw32] hub page failed:", err);
       return errorPage("Could not load the page", String((err && err.message) || err), req.url);
     }
   }
@@ -68,7 +68,7 @@ async function handle(event) {
     } catch (err) {
       // Do NOT fall back to a plain fetch here: that would just request the /scramjet/... path
       // from the host and return a confusing 404. Show the real error instead.
-      console.error("[sw31] proxy failed for", req.url, err);
+      console.error("[sw32] proxy failed for", req.url, err);
       return errorPage("Proxy error", String((err && err.stack) || (err && err.message) || err), req.url);
     }
   }
