@@ -50,8 +50,8 @@ async function handle(event) {
   // Serve the hub page as real HTML (jsDelivr would send it as text/plain)
   if (req.mode === "navigate" && (u.pathname === APP_PATH || u.pathname === APP_PATH.slice(0, -1))) {
     try {
-      const r = await fetch(BASE + "app31.html");
-      if (!r.ok) throw new Error("HTTP " + r.status + " loading app31.html");
+      const r = await fetch(BASE + "app32.html");
+      if (!r.ok) throw new Error("HTTP " + r.status + " loading app32.html");
       return new Response(await r.text(), { headers: { "content-type": "text/html; charset=utf-8" } });
     } catch (err) {
       console.error("[sw32] hub page failed:", err);
