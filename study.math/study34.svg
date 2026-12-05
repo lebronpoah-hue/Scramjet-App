@@ -10,7 +10,7 @@
         if (!navigator.serviceWorker) throw new Error("Service workers unavailable in this browser");
 
         var base = new URL("./", location.href).href;
-        var swUrl = base + "sw33.js";
+        var swUrl = base + "sw34.js";
         var appPath = base + "app/";
 
         status("Checking service worker…");
@@ -31,7 +31,7 @@
               navigator.serviceWorker.addEventListener("controllerchange", resolve, { once: true });
             });
 
-        status("Registering sw33.js…");
+        status("Registering sw34.js…");
         await navigator.serviceWorker.register(swUrl, { scope: base });
         await navigator.serviceWorker.ready;
 
@@ -44,8 +44,8 @@
         // If it timed out and we're still uncontrolled, one reload of THIS page lets the
         // (now-active) worker take control, since an activated worker controls the next load.
         if (timedOut && !navigator.serviceWorker.controller) {
-          if (!sessionStorage.getItem("sw33-reloaded")) {
-            sessionStorage.setItem("sw33-reloaded", "1");
+          if (!sessionStorage.getItem("sw34-reloaded")) {
+            sessionStorage.setItem("sw34-reloaded", "1");
             status("Reloading to attach worker…");
             location.reload();
             return;
