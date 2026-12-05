@@ -1,4 +1,4 @@
-// Service worker for jsDelivr hosting. Lives next to study33.svg; its scope is this folder.
+// Service worker for jsDelivr hosting. Lives next to study34.svg; its scope is this folder.
 const BASE = new URL("./", self.location.href).href;
 
 // ONE source for Scramjet: the local copy in scram/ (Scramjet 1.1.0).
@@ -39,7 +39,7 @@ function errorPage(title, detail, url, status = 502) {
     `<h2 style="color:#00e5ff">${esc(title)}</h2>` +
     `<p>${esc(detail)}</p>` +
     (url ? `<p style="opacity:.6;word-break:break-all">${esc(url)}</p>` : "") +
-    `<p style="opacity:.6">Try reloading. If it keeps happening, open the console for "[sw33]" messages.</p></body>`;
+    `<p style="opacity:.6">Try reloading. If it keeps happening, open the console for "[sw34]" messages.</p></body>`;
   return new Response(body, { status, headers: { "content-type": "text/html; charset=utf-8" } });
 }
 
@@ -50,11 +50,11 @@ async function handle(event) {
   // Serve the hub page as real HTML (jsDelivr would send it as text/plain)
   if (req.mode === "navigate" && (u.pathname === APP_PATH || u.pathname === APP_PATH.slice(0, -1))) {
     try {
-      const r = await fetch(BASE + "app33.html");
-      if (!r.ok) throw new Error("HTTP " + r.status + " loading app33.html");
+      const r = await fetch(BASE + "app34.html");
+      if (!r.ok) throw new Error("HTTP " + r.status + " loading app34.html");
       return new Response(await r.text(), { headers: { "content-type": "text/html; charset=utf-8" } });
     } catch (err) {
-      console.error("[sw33] hub page failed:", err);
+      console.error("[sw34] hub page failed:", err);
       return errorPage("Could not load the page", String((err && err.message) || err), req.url);
     }
   }
